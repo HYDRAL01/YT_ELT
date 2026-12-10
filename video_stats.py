@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv(dotenv_path="./.env")
-print(os.getenv("API_KEY"))
+
 API_KEY = os.getenv("API_KEY")
 CHANNEL_HANDLE = "MrBeast"
 
