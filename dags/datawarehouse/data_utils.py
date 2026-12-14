@@ -59,3 +59,13 @@ def create_table(schema):
     conn.commit()
 
     close_conn_cursor(conn, cur)
+
+
+def get_video_ids(cur, schema):
+
+    cur.execute(f"""SELECT "Video_ID" FROM {schema}.{table}""")
+    ids = cur.fetchall()
+
+    video_ids = [row['VIdeo_ID'] for row in ids]
+
+    return video_ids
