@@ -24,8 +24,10 @@ def transform_data(row):
 
     duration_td = parse_duration(row["Duration"])
 
+    # to evaluate the duration of the video
     row["Duration"] = (datetime.min + duration_td).time()
 
+    # to asses wether the video is normal or a short
     row["Video_Type"] = "Shorts" if duration_td.total_seconds() <= 60 else "Normal"
 
     return row
